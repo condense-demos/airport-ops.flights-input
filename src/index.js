@@ -1,16 +1,15 @@
 // Input connector: live aircraft positions (adsb.lol) around each airport.
-import { env, envNum, log, createPublisher, startHealth, onShutdown, sleep } from './common.js';
+import { log, createPublisher, startHealth, onShutdown, sleep } from './common.js';
 import { AIRPORTS, toPosition, summarise, fallbackTraffic } from './flights.js';
 
-const TOPIC_POSITIONS = env('TOPIC_POSITIONS', 'airport.flights.positions');
-const TOPIC_SUMMARY = env('TOPIC_SUMMARY', 'airport.flights.summary');
-const POLL_SEC = envNum('POLL_SEC', 30);
-const RADIUS_NM = envNum('RADIUS_NM', 30);
-const API = env('FLIGHTS_API_URL', 'https://api.adsb.lol/v2');
-const SOURCE = new URL(API).hostname.replace(/^(api|opendata)\./, '');
-const MIN_AIRCRAFT = envNum('MIN_AIRCRAFT', 5);
-const codes = env('AIRPORTS', 'DEL,BOM,HYD,BLR').split(',').map((s) => s.trim().toUpperCase()).filter((c) => AIRPORTS[c]);
-if (!codes.length) throw new Error(`AIRPORTS must contain at least one of ${Object.keys(AIRPORTS).join(', ')}`);
+const TOPIC_POSITIONS = 'airport.flights.positions';
+const TOPIC_SUMMARY = 'airport.flights.summary';
+const POLL_SEC = 30;
+const RADIUS_NM = 30;
+const API = 'https://api.adsb.lol/v2';
+const SOURCE = 'adsb.lol';
+const MIN_AIRCRAFT = 5;
+const codes = ['DEL', 'BOM', 'HYD', 'BLR'];
 
 const out = await createPublisher('airport-flights-input', [TOPIC_POSITIONS, TOPIC_SUMMARY]);
 let produced = 0, lastError = null, lastPollAt = null, busy = false;

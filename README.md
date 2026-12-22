@@ -13,7 +13,7 @@ Topics are created by the app at startup if they are missing.
 
 ## Deploy
 
-Set the variables listed in `condense.env.json`: your Kafka brokers, SASL mechanism, username and password. The other variables have working defaults.
+Set `KAFKA_BROKERS`, `KAFKA_USERNAME` and `KAFKA_PASSWORD` (paste `condense.env.json` to create them). The connection uses TLS with SCRAM-SHA-512; all other settings are in `src/index.js`.
 
 ## Run locally
 
@@ -33,8 +33,8 @@ node --env-file=.env src/index.js
 
 `phase` is estimated from altitude and climb rate. The feed carries no schedules or delay information.
 
-Coverage comes from volunteer receivers, so counts can be low or vary between polls. `FLIGHTS_API_URL` can point to another feed with the same response format; check its terms of use first.
+Coverage comes from volunteer receivers, so counts can be low or vary between polls.
 
 ## Fallback data
 
-If the live feed fails or returns fewer than `MIN_AIRCRAFT` aircraft for an airport, the connector publishes stand-in traffic for that airport, marked `source: "fallback"` and `simulated: true`.
+If the live feed fails or returns fewer than 5 aircraft for an airport, the connector publishes stand-in traffic for that airport, marked `source: "fallback"` and `simulated: true`.
